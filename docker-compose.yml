@@ -1,5 +1,3 @@
-version: "2"
-
 services:
   lowkey-vault:
     container_name: lowkey-vault
@@ -27,8 +25,6 @@ services:
       - lowkey-vault
     command:
       - |
-        mkdir -p /var/opt/azcmagent/tokens/
-        touch /var/opt/azcmagent/tokens/assumed-identity.key
         python -m venv ./venv
         python -m pip install --upgrade pip 
         python -m pip install pytest
@@ -36,8 +32,6 @@ services:
         python -m pytest tests/test.py
     environment:
       AZURE_POD_IDENTITY_AUTHORITY_HOST: http://lowkey-vault:8080
-      IDENTITY_ENDPOINT: http://lowkey-vault:8080/metadata/identity/oauth2/token
-      IMDS_ENDPOINT: http://lowkey-vault:8080
       LOWKEY_VAULT_URL: https://lowkey-vault:8443
 
     # use the previously defined network to let us access the lowkey-vault container
