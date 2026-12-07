@@ -1,50 +1,9 @@
-version: "2"
-
 services:
   lowkey-vault:
     container_name: lowkey-vault
-    image: nagyesta/lowkey-vault:7.3.98@sha256:2104d6e33a342e6f99adf7ba6955a188c0bb9a2b07b1de5eafaec55e7902b6e3
-   # ports:
-   #   - "8080:8080"
-   #   - "8443:8443"
+    image: nagyesta/lowkey-vault:7.4.30@sha256:a4f1e7f727845b958ee47879e4e5b8ef66d78b7c365518dc32c34a63909364b5
+    ports:
+      - "8080:8080"
+      - "8443:8443"
     environment:
-      LOWKEY_ARGS: "--server.port=8443 --app.token.port=8080 --LOWKEY_VAULT_ALIASES=localhost=lowkey-vault:8443"
-
-    # define a network to let us access the container from another compose file
-    networks:
-      - lowkey-vault-python-net
-
-  python:
-    container_name: python-test
-    image: python:3.14.7-bookworm@sha256:ecac9e212daacda8a702eae372fceebc0ee36f5805abe087880367e8d061fa5b
-    working_dir: /app
-    volumes:
-      - ./src:/app/src
-      - ./tests:/app/tests
-      - ./requirements.txt:/app/requirements.txt
-    entrypoint: [ "/bin/sh", "-c" ]
-    depends_on:
-      - lowkey-vault
-    command:
-      - |
-        mkdir -p /var/opt/azcmagent/tokens/
-        touch /var/opt/azcmagent/tokens/assumed-identity.key
-        python -m venv ./venv
-        python -m pip install --upgrade pip 
-        python -m pip install pytest
-        pip install -r requirements.txt 
-        python -m pytest tests/test.py
-    environment:
-      AZURE_POD_IDENTITY_AUTHORITY_HOST: http://lowkey-vault:8080
-      IDENTITY_ENDPOINT: http://lowkey-vault:8080/metadata/identity/oauth2/token
-      IMDS_ENDPOINT: http://lowkey-vault:8080
-      LOWKEY_VAULT_URL: https://lowkey-vault:8443
-
-    # use the previously defined network to let us access the lowkey-vault container
-    networks:
-      - lowkey-vault-python-net
-
-networks:
-  lowkey-vault-python-net:
-    name: lowkey-vault-python-net
-    driver: bridge
+      LOWKEY_ARGS: "--server.port=8443 --app.token.port=8080"

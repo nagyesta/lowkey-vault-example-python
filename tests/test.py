@@ -5,10 +5,10 @@ import urllib3
 from azure.core.credentials import TokenCredential
 from azure.core.pipeline.transport._requests_basic import RequestsTransport
 from azure.identity import DefaultAzureCredential
-from azure.keyvault.certificates import CertificateClient, CertificatePolicy
-from azure.keyvault.keys import KeyClient, KeyOperation
+from azure.keyvault.certificates import CertificateClient, CertificatePolicy, ApiVersion
+from azure.keyvault.keys import KeyClient, KeyOperation, ApiVersion
 from azure.keyvault.keys.crypto import CryptographyClient
-from azure.keyvault.secrets import SecretClient
+from azure.keyvault.secrets import SecretClient, ApiVersion
 from cryptography.hazmat.primitives.asymmetric.ec import EllipticCurvePrivateKey
 from cryptography.x509 import Certificate
 
@@ -37,7 +37,7 @@ class TestRepository(unittest.TestCase):
             credential=credential,
             verify_challenge_resource=False,
             transport=transport_keys,
-            api_version="7.6"
+            api_version=ApiVersion.V2026_04_01
         )
         key_client.create_rsa_key(
             name=key_name, size=2048, key_operations=[
@@ -48,7 +48,7 @@ class TestRepository(unittest.TestCase):
             key=under_test.get_key_id(),
             credential=credential,
             verify_challenge_resource=False,
-            api_version="7.6",
+            api_version=ApiVersion.V2026_04_01,
             transport=transport_crypto)
 
         # when
@@ -76,7 +76,7 @@ class TestRepository(unittest.TestCase):
             credential=credential,
             verify_challenge_resource=False,
             transport=transport,
-            api_version="7.6"
+            api_version=ApiVersion.V2026_04_01
         )
         secret_client.set_secret(name=secret_database, value=database)
         secret_client.set_secret(name=secret_username, value=username)
@@ -108,14 +108,14 @@ class TestRepository(unittest.TestCase):
             credential=credential,
             verify_challenge_resource=False,
             transport=transport_secrets,
-            api_version="7.6"
+            api_version=ApiVersion.V2026_04_01
         )
         certificate_client: CertificateClient = CertificateClient(
             vault_url=lowkey_vault_url,
             credential=credential,
             verify_challenge_resource=False,
             transport=transport_certs,
-            api_version="7.6"
+            api_version=ApiVersion.V2026_04_01
         )
 
         subject_name: str = "CN=example.com"
@@ -158,7 +158,7 @@ class TestRepositoryWithManagedIdentity(unittest.TestCase):
             credential=credential,
             verify_challenge_resource=False,
             transport=transport_keys,
-            api_version="7.6"
+            api_version=ApiVersion.V2026_04_01
         )
         key_client.create_rsa_key(
             name=key_name, size=2048, key_operations=[
@@ -169,7 +169,7 @@ class TestRepositoryWithManagedIdentity(unittest.TestCase):
             key=under_test.get_key_id(),
             credential=credential,
             verify_challenge_resource=False,
-            api_version="7.6",
+            api_version=ApiVersion.V2026_04_01,
             transport=transport_crypto)
 
         # when
@@ -197,7 +197,7 @@ class TestRepositoryWithManagedIdentity(unittest.TestCase):
             credential=credential,
             verify_challenge_resource=False,
             transport=transport,
-            api_version="7.6"
+            api_version=ApiVersion.V2026_04_01
         )
         secret_client.set_secret(name=secret_database, value=database)
         secret_client.set_secret(name=secret_username, value=username)
@@ -229,14 +229,14 @@ class TestRepositoryWithManagedIdentity(unittest.TestCase):
             credential=credential,
             verify_challenge_resource=False,
             transport=transport_secrets,
-            api_version="7.6"
+            api_version=ApiVersion.V2026_04_01
         )
         certificate_client: CertificateClient = CertificateClient(
             vault_url=lowkey_vault_url,
             credential=credential,
             verify_challenge_resource=False,
             transport=transport_certs,
-            api_version="7.6"
+            api_version=ApiVersion.V2026_04_01
         )
 
         subject_name: str = "CN=example.com"
